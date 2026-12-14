@@ -9,8 +9,12 @@
  *   Bước 2. Tạo cuốn sách 3D lật trang đọc trực tiếp từ chính file PDF gốc (PDF.js).
  *   Bước 3. Trích xuất toàn văn từng Điều để nạp vào Thanh tìm kiếm & bộ nhớ Trợ lý AI.
  *           Nội dung trích dẫn luôn là nguyên văn lấy từ lớp chữ của PDF gốc.
- *           PDF bản quét (không có lớp chữ): đọc tệp phụ `ocr/<tên-file>.json` do tools/ocr_ban_quet.py tạo,
- *           tệp PDF gốc vẫn giữ nguyên; kết quả được gắn nhãn "nhận dạng chữ (OCR)" để người xem đối chiếu.
+ *           Để trang mở nhanh, chữ được trích sẵn thành tệp phụ, website không phải tải cả PDF:
+ *             - PDF có lớp chữ: `chu/<tên-file>.json` (tools/tao-tep-trich-xuat.js), khai báo bằng trường "textLayer".
+ *             - PDF bản quét: `ocr/<tên-file>.json` (tools/ocr_ban_quet.py), khai báo bằng trường "ocr";
+ *               kết quả được gắn nhãn "nhận dạng chữ (OCR)" để người xem đối chiếu.
+ *           Văn bản chưa có tệp phụ vẫn được trích xuất ngay trên trình duyệt như trước.
+ *           Trường "readerFile" (tùy chọn): bản nhẹ để đọc lật trang; nút tải về luôn trả tệp gốc.
  */
 
 const LegalLibrary = (() => {
@@ -328,8 +332,8 @@ const LegalLibrary = (() => {
     return result;
   }
 
-  // PDF bản quét: dùng chữ nhận dạng (OCR) trong tệp phụ, không cần tải cả tệp PDF nặng
-  function extractFromOcr(doc, data) {
+  // Dùng chữ trích sẵn trong tệp phụ (lớp chữ PDF hoặc OCR), không cần tải cả tệp PDF
+  function extractFromSidecar(doc, data, isOcr) {
     const rawPages = (data.pages || []).map(lines => (lines || []).map(l => String(l).normalize('NFC').replace(/\s+/g, ' ').trim()).filter(Boolean));
     const pagesLines = stripRunningHeaders(rawPages);
     const meta = detectMetadata(rawPages.slice(0, 2).flat().slice(0, 60));
@@ -338,8 +342,8 @@ const LegalLibrary = (() => {
       pageTexts: rawPages.map(lines => lines.join('\n')),
       meta,
       scanned: false,
-      ocr: true,
-      units: buildUnits(doc, pagesLines).map(u => ({ ...u, ocr: true }))
+      ocr: isOcr,
+      units: isOcr ? buildUnits(doc, pagesLines).map(u => ({ ...u, ocr: true })) : buildUnits(doc, pagesLines)
     };
   }
 
@@ -388,7 +392,9 @@ const LegalLibrary = (() => {
       source: 'folder',
       fileName,
       url: FOLDER + encodeURIComponent(fileName),
-      ocrUrl: entry.ocr ? FOLDER + entry.ocr.split('/').map(encodeURIComponent).join('/') : '',
+      sidecarUrl: (entry.ocr || entry.textLayer) ? FOLDER + (entry.ocr || entry.textLayer).split('/').map(encodeURIComponent).join('/') : '',
+      sidecarIsOcr: !!entry.ocr,
+      readerUrl: entry.readerFile ? FOLDER + entry.readerFile.split('/').map(encodeURIComponent).join('/') : '',
       size: entry.size || 0,
       sha: entry.sha || '',
       status: 'pending',
@@ -406,7 +412,7 @@ const LegalLibrary = (() => {
         sig = (head.headers.get('content-length') || '') + '|' + (head.headers.get('last-modified') || head.headers.get('etag') || '');
       } catch (e) { sig = ''; }
     }
-    return `v${EXTRACTOR_VERSION}|${doc.url}|${sig}${doc.ocrUrl ? '|ocr' : ''}`;
+    return `v${EXTRACTOR_VERSION}|${doc.url}|${sig}${doc.sidecarUrl ? (doc.sidecarIsOcr ? '|ocr' : '|tl') : ''}`;
   }
 
   async function processDoc(doc) {
@@ -417,10 +423,10 @@ const LegalLibrary = (() => {
       let extracted = key ? await dbGet('extracts', key) : null;
       if (!extracted) {
         let buffer;
-        if (doc.ocrUrl) {
-          const res = await fetch(doc.ocrUrl, { cache: 'no-store' });
-          if (!res.ok) throw new Error(`Không tải được tệp nhận dạng chữ (${res.status})`);
-          const result = extractFromOcr(doc, await res.json());
+        if (doc.sidecarUrl) {
+          const res = await fetch(doc.sidecarUrl, { cache: 'no-cache' });
+          if (!res.ok) throw new Error(`Không tải được tệp chữ trích sẵn (${res.status})`);
+          const result = extractFromSidecar(doc, await res.json(), doc.sidecarIsOcr);
           extracted = { key, ...result, savedAt: Date.now() };
           await dbPut('extracts', extracted);
         } else if (doc.source === 'upload') buffer = await doc.blob.arrayBuffer();
@@ -659,7 +665,7 @@ const LegalLibrary = (() => {
       spineColor: cat.spine,
       coverColor: cat.cover,
       pagesCount: doc.pagesCount || '…',
-      pdfUrl: doc.source === 'folder' ? doc.url : undefined,
+      pdfUrl: doc.source === 'folder' ? (doc.readerUrl || doc.url) : undefined,
       pdfFile: doc.source === 'upload' ? doc.blob : undefined,
       pageTexts: doc.pageTexts,
       fromLibrary: true,

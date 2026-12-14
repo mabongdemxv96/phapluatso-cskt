@@ -24,6 +24,12 @@ python tools/ocr_ban_quet.py "tai-lieu-phap-ly/Ten-van-ban.pdf"
 
 Lệnh tạo tệp `tai-lieu-phap-ly/ocr/Ten-van-ban.json`. Thêm dòng `"ocr": "ocr/Ten-van-ban.json"` cho văn bản đó trong `danh-muc.json` rồi đẩy lên GitHub. Website đọc tệp này thay cho việc tải cả PDF nặng, và gắn nhãn **"Bản quét – chữ OCR"** ở mọi kết quả để người xem đối chiếu trang gốc trước khi trích dẫn.
 
+## Giúp trang mở nhanh
+
+- **PDF có lớp chữ:** chạy `node tools/tao-tep-trich-xuat.js "tai-lieu-phap-ly/Ten-van-ban.pdf"` (cần Node.js và `npm install pdfjs-dist@3.11.174 --no-save`), rồi thêm `"textLayer": "chu/Ten-van-ban.json"` trong `danh-muc.json`. Website đọc tệp chữ nhỏ này thay vì tải cả PDF để tách Điều.
+- **PDF bản quét độ phân giải cao (trên 300 KB mỗi trang):** đặt một bản nhẹ hơn (khoảng 150 dpi) vào `ban-doc/` cùng tên, rồi thêm `"readerFile": "ban-doc/Ten-van-ban.pdf"`. Sách lật trang dùng bản nhẹ; nút tải về vẫn trả tệp gốc.
+- Văn bản chưa có các tệp này vẫn chạy bình thường, chỉ chậm hơn ở lần mở đầu tiên.
+
 ## Văn bản hiện có
 
 | Văn bản | Số hiệu | Loại tệp |
