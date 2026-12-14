@@ -30,7 +30,7 @@ Trong Worker vừa tạo, vào **Settings**, chọn **Variables and Secrets**, b
 | Loại | Tên biến | Giá trị |
 |---|---|---|
 | **Secret** | `GEMINI_API_KEY` | khóa `AIza...` ở Bước 1 |
-| Text | `ALLOWED_ORIGINS` | `https://mabongdemxv96.github.io,http://localhost:8000` |
+| Text | `ALLOWED_ORIGINS` | `https://tusachthanhnien.ap.vn,https://mabongdemxv96.github.io,http://localhost:8000` |
 
 Bấm **Deploy** để lưu.
 

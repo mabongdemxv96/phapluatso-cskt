@@ -88,7 +88,7 @@ Website được xây dựng theo kiến trúc hiện đại, nhẹ nhàng, 100%
 1. Tạo một repository mới trên GitHub (ví dụ: `khong-gian-phap-luat-so-cskt-gialai`).
 2. Tải toàn bộ mã nguồn của thư mục này lên GitHub.
 3. Vào mục **Settings** -> **Pages** -> Chọn nhánh `main` (hoặc `master`) và lưu lại.
-4. Website sẽ có đường link công khai: `https://[tên-tài-khoản].github.io/[tên-repo]/`.
+4. Website sẽ có đường link công khai: `https://[tên-tài-khoản].github.io/[tên-repo]/`. Website hiện dùng tên miền riêng **https://tusachthanhnien.ap.vn** (khai báo trong tệp `CNAME`); link github.io cũ tự chuyển sang tên miền này.
 
 ### 2. Đưa lên Vercel / Netlify
 1. Truy cập [vercel.com](https://vercel.com) hoặc [netlify.com](https://netlify.com).
