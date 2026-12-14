@@ -152,6 +152,7 @@ const LawSearch = {
             <span class="px-2 py-0.5 bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold rounded">
               <i class="fa-solid fa-file-pdf mr-1"></i>Văn bản gốc
             </span>
+            ${unit.ocr ? `<span class="px-2 py-0.5 bg-amber-600/20 text-amber-300 border border-amber-500/40 text-[11px] font-bold rounded" title="Chữ được nhận dạng tự động từ bản quét, có thể sai dấu. Đối chiếu trang sách gốc trước khi trích dẫn."><i class="fa-solid fa-image mr-1"></i>Bản quét – chữ OCR</span>` : ''}
             <span class="px-2 py-0.5 bg-blue-600/30 text-blue-300 border border-blue-500/40 text-[11px] font-bold rounded line-clamp-1 max-w-full">
               ${esc(doc.title)}
             </span>

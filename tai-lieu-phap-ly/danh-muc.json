@@ -1,4 +1,91 @@
 {
-  "_ghi_chu": "Danh mục văn bản pháp luật gốc. Tệp này được GitHub Action tự cập nhật mỗi khi có PDF mới trong thư mục tai-lieu-phap-ly/. Có thể sửa tay các trường title, number, category (hinh-su | doanh-nghiep | thue-tai-chinh | nghiep-vu) – các trường này được giữ lại khi cập nhật.",
-  "files": []
+  "_ghi_chu": "Danh mục văn bản pháp luật gốc. Tệp này được GitHub Action tự cập nhật mỗi khi có PDF mới trong thư mục tai-lieu-phap-ly/. Có thể sửa tay các trường title, number, category (hinh-su | doanh-nghiep | thue-tai-chinh | nghiep-vu) – các trường này được giữ lại khi cập nhật. Trường ocr (tùy chọn) trỏ tới tệp chữ nhận dạng của PDF bản quét, do tools/ocr_ban_quet.py tạo.",
+  "files": [
+    {
+      "title": "Bộ luật Hình sự (số 36/2026/QH16)",
+      "shortTitle": "Bộ luật Hình sự 2026",
+      "number": "36/2026/QH16",
+      "category": "hinh-su",
+      "year": "2026",
+      "file": "Bo-luat-Hinh-su-36-2026-QH16.pdf",
+      "size": 3604209,
+      "sha": "24845387c31679d1"
+    },
+    {
+      "title": "Bộ luật Tố tụng hình sự (số 50/2026/QH16)",
+      "shortTitle": "Bộ luật Tố tụng hình sự 2026",
+      "number": "50/2026/QH16",
+      "category": "hinh-su",
+      "year": "2026",
+      "ocr": "ocr/Bo-luat-To-tung-hinh-su-50-2026-QH16.json",
+      "file": "Bo-luat-To-tung-hinh-su-50-2026-QH16.pdf",
+      "size": 21718015,
+      "sha": "1d0d297ee2093484"
+    },
+    {
+      "title": "Luật Tổ chức cơ quan điều tra hình sự (số 35/2026/QH16)",
+      "shortTitle": "Luật Tổ chức cơ quan điều tra hình sự 2026",
+      "number": "35/2026/QH16",
+      "category": "hinh-su",
+      "year": "2026",
+      "ocr": "ocr/Luat-To-chuc-co-quan-dieu-tra-hinh-su-35-2026-QH16.json",
+      "file": "Luat-To-chuc-co-quan-dieu-tra-hinh-su-35-2026-QH16.pdf",
+      "size": 7820665,
+      "sha": "9c3a8e34c8d43b4d"
+    },
+    {
+      "title": "Luật Xử lý vi phạm hành chính (số 40/2026/QH16)",
+      "shortTitle": "Luật Xử lý vi phạm hành chính 2026",
+      "number": "40/2026/QH16",
+      "category": "hinh-su",
+      "year": "2026",
+      "file": "Luat-Xu-ly-vi-pham-hanh-chinh-40-2026-QH16.pdf",
+      "size": 1922991,
+      "sha": "7b17568cb2891cf2"
+    },
+    {
+      "title": "Nghị quyết phê duyệt chủ trương đầu tư Chương trình mục tiêu quốc gia phòng, chống ma túy và tội phạm giai đoạn 2026 – 2035 (số 53/2026/QH16)",
+      "shortTitle": "NQ 53/2026/QH16 – Chương trình MTQG phòng, chống ma túy và tội phạm",
+      "number": "53/2026/QH16",
+      "category": "nghiep-vu",
+      "year": "2026",
+      "ocr": "ocr/Nghi-quyet-53-2026-QH16-phong-chong-ma-tuy-va-toi-pham.json",
+      "file": "Nghi-quyet-53-2026-QH16-phong-chong-ma-tuy-va-toi-pham.pdf",
+      "size": 10694922,
+      "sha": "3084507f9010bbf6"
+    },
+    {
+      "title": "Nghị quyết về việc thi hành Bộ luật Hình sự số 36/2026/QH16 (số 54/2026/QH16)",
+      "shortTitle": "NQ 54/2026/QH16 – Thi hành Bộ luật Hình sự",
+      "number": "54/2026/QH16",
+      "category": "nghiep-vu",
+      "year": "2026",
+      "ocr": "ocr/Nghi-quyet-54-2026-QH16-thi-hanh-Bo-luat-Hinh-su.json",
+      "file": "Nghi-quyet-54-2026-QH16-thi-hanh-Bo-luat-Hinh-su.pdf",
+      "size": 847417,
+      "sha": "2d109b1c7404b835"
+    },
+    {
+      "title": "Nghị quyết về việc thi hành Bộ luật Tố tụng hình sự số 50/2026/QH16 (số 60/2026/QH16)",
+      "shortTitle": "NQ 60/2026/QH16 – Thi hành Bộ luật Tố tụng hình sự",
+      "number": "60/2026/QH16",
+      "category": "nghiep-vu",
+      "year": "2026",
+      "ocr": "ocr/Nghi-quyet-60-2026-QH16-thi-hanh-Bo-luat-To-tung-hinh-su.json",
+      "file": "Nghi-quyet-60-2026-QH16-thi-hanh-Bo-luat-To-tung-hinh-su.pdf",
+      "size": 4463158,
+      "sha": "6fda15759195bc27"
+    },
+    {
+      "title": "Nghị quyết thực hiện thí điểm cơ chế thu hồi và xử lý tài sản liên quan đến tội phạm không qua kết tội (số 61/2026/QH16)",
+      "shortTitle": "NQ 61/2026/QH16 – Thí điểm thu hồi tài sản không qua kết tội",
+      "number": "61/2026/QH16",
+      "category": "nghiep-vu",
+      "year": "2026",
+      "ocr": "ocr/Nghi-quyet-61-2026-QH16-thi-diem-thu-hoi-tai-san.json",
+      "file": "Nghi-quyet-61-2026-QH16-thi-diem-thu-hoi-tai-san.pdf",
+      "size": 8513881,
+      "sha": "bfc78125570008ee"
+    }
+  ]
 }

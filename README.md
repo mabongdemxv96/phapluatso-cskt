@@ -50,7 +50,7 @@ Mỗi tệp PDF văn bản pháp luật đưa lên hệ thống đều được 
    - Kết quả tìm kiếm hiển thị nguyên văn điều luật, kèm số trang và nút mở đúng trang trong sách 3D.
    - Trợ lý AI chỉ được dùng các điều luật truy xuất được làm căn cứ. Dưới mỗi câu trả lời, hệ thống tự gắn khung **"Căn cứ pháp lý – trích nguyên văn"** lấy thẳng từ văn bản gốc, không qua AI.
 
-> PDF ảnh scan (không có lớp chữ) vẫn đọc được trong sách 3D nhưng không trích xuất được điều luật; hệ thống sẽ gắn nhãn "PDF ảnh scan".
+> PDF ảnh scan (không có lớp chữ) vẫn đọc được trong sách 3D. Để tra cứu được từng Điều, chạy `tools/ocr_ban_quet.py` tạo tệp chữ nhận dạng (OCR) kèm theo; kết quả từ OCR luôn mang nhãn "Bản quét – chữ OCR". Chi tiết: [tai-lieu-phap-ly/README.md](tai-lieu-phap-ly/README.md).
 
 ---
 

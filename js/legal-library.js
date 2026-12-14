@@ -9,6 +9,8 @@
  *   Bước 2. Tạo cuốn sách 3D lật trang đọc trực tiếp từ chính file PDF gốc (PDF.js).
  *   Bước 3. Trích xuất toàn văn từng Điều để nạp vào Thanh tìm kiếm & bộ nhớ Trợ lý AI.
  *           Nội dung trích dẫn luôn là nguyên văn lấy từ lớp chữ của PDF gốc.
+ *           PDF bản quét (không có lớp chữ): đọc tệp phụ `ocr/<tên-file>.json` do tools/ocr_ban_quet.py tạo,
+ *           tệp PDF gốc vẫn giữ nguyên; kết quả được gắn nhãn "nhận dạng chữ (OCR)" để người xem đối chiếu.
  */
 
 const LegalLibrary = (() => {
@@ -326,6 +328,21 @@ const LegalLibrary = (() => {
     return result;
   }
 
+  // PDF bản quét: dùng chữ nhận dạng (OCR) trong tệp phụ, không cần tải cả tệp PDF nặng
+  function extractFromOcr(doc, data) {
+    const rawPages = (data.pages || []).map(lines => (lines || []).map(l => String(l).normalize('NFC').replace(/\s+/g, ' ').trim()).filter(Boolean));
+    const pagesLines = stripRunningHeaders(rawPages);
+    const meta = detectMetadata(rawPages.slice(0, 2).flat().slice(0, 60));
+    return {
+      numPages: data.numPages || rawPages.length,
+      pageTexts: rawPages.map(lines => lines.join('\n')),
+      meta,
+      scanned: false,
+      ocr: true,
+      units: buildUnits(doc, pagesLines).map(u => ({ ...u, ocr: true }))
+    };
+  }
+
   /* ---------------------- Nạp danh mục văn bản ---------------------- */
   async function loadManifestEntries() {
     const entries = new Map();
@@ -371,6 +388,7 @@ const LegalLibrary = (() => {
       source: 'folder',
       fileName,
       url: FOLDER + encodeURIComponent(fileName),
+      ocrUrl: entry.ocr ? FOLDER + entry.ocr.split('/').map(encodeURIComponent).join('/') : '',
       size: entry.size || 0,
       sha: entry.sha || '',
       status: 'pending',
@@ -388,7 +406,7 @@ const LegalLibrary = (() => {
         sig = (head.headers.get('content-length') || '') + '|' + (head.headers.get('last-modified') || head.headers.get('etag') || '');
       } catch (e) { sig = ''; }
     }
-    return `v${EXTRACTOR_VERSION}|${doc.url}|${sig}`;
+    return `v${EXTRACTOR_VERSION}|${doc.url}|${sig}${doc.ocrUrl ? '|ocr' : ''}`;
   }
 
   async function processDoc(doc) {
@@ -399,19 +417,27 @@ const LegalLibrary = (() => {
       let extracted = key ? await dbGet('extracts', key) : null;
       if (!extracted) {
         let buffer;
-        if (doc.source === 'upload') buffer = await doc.blob.arrayBuffer();
+        if (doc.ocrUrl) {
+          const res = await fetch(doc.ocrUrl, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`Không tải được tệp nhận dạng chữ (${res.status})`);
+          const result = extractFromOcr(doc, await res.json());
+          extracted = { key, ...result, savedAt: Date.now() };
+          await dbPut('extracts', extracted);
+        } else if (doc.source === 'upload') buffer = await doc.blob.arrayBuffer();
         else {
           const res = await fetch(doc.url, { cache: 'no-store' });
           if (!res.ok) throw new Error(`Không tải được tệp (${res.status})`);
           buffer = await res.arrayBuffer();
         }
-        doc.size = doc.size || buffer.byteLength;
-        const result = await extractFromArrayBuffer(doc, buffer);
-        extracted = { key, ...result, savedAt: Date.now() };
-        await dbPut('extracts', extracted);
+        if (buffer) {
+          doc.size = doc.size || buffer.byteLength;
+          const result = await extractFromArrayBuffer(doc, buffer);
+          extracted = { key, ...result, savedAt: Date.now() };
+          await dbPut('extracts', extracted);
+        }
       }
       applyExtract(doc, extracted);
-      doc.status = extracted.scanned ? 'scanned' : 'ready';
+      doc.status = extracted.scanned ? 'scanned' : (extracted.ocr ? 'ocr' : 'ready');
     } catch (err) {
       console.warn('Lỗi xử lý văn bản', doc.fileName, err);
       doc.status = 'error';
@@ -615,7 +641,8 @@ const LegalLibrary = (() => {
   }
 
   function verbatimText(unit, doc) {
-    return `${citationLabel(unit, doc)}\n(Trang ${unit.page} tệp gốc: ${doc.fileName})\n\n${unit.text}`;
+    const note = unit.ocr ? ' – chữ nhận dạng tự động từ bản quét, cần đối chiếu bản gốc' : '';
+    return `${citationLabel(unit, doc)}\n(Trang ${unit.page} tệp gốc: ${doc.fileName}${note})\n\n${unit.text}`;
   }
 
   /* ---------------------- Chuyển thành sách cho kệ 3D ---------------------- */
@@ -639,6 +666,7 @@ const LegalLibrary = (() => {
       source: doc.source,
       status: doc.status,
       articleCount: (doc.units || []).filter(u => u.kind === 'article').length,
+      ocr: doc.status === 'ocr',
       description: doc.fileName
     };
   }
