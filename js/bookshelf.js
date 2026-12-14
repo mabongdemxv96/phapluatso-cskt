@@ -145,6 +145,7 @@ const Bookshelf = {
       if (book.status === 'processing' || book.status === 'pending') statusTag = `<span class="book-status"><i class="fa-solid fa-spinner fa-spin"></i> Đang trích xuất</span>`;
       else if (book.status === 'scanned') statusTag = `<span class="book-status is-warn"><i class="fa-solid fa-image"></i> PDF ảnh scan</span>`;
       else if (book.status === 'error') statusTag = `<span class="book-status is-warn"><i class="fa-solid fa-triangle-exclamation"></i> Lỗi đọc tệp</span>`;
+      else if (book.status === 'ocr') statusTag = `<span class="book-status is-ok" title="Bản quét – chữ được nhận dạng tự động (OCR)"><i class="fa-solid fa-image"></i> Bản quét · ${book.articleCount || 0} điều</span>`;
       else if (book.articleCount) statusTag = `<span class="book-status is-ok"><i class="fa-solid fa-check"></i> ${book.articleCount} điều</span>`;
     }
     const tools = book.fromLibrary ? `

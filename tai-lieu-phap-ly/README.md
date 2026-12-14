@@ -14,7 +14,30 @@ Quy trình tự động áp dụng cho mỗi tệp:
 - GitHub Action `Cập nhật danh mục văn bản` sẽ tự ghi tên file vào `danh-muc.json`, sau đó website tự nhận văn bản mới.
 - Có thể sửa tay `danh-muc.json` để đặt tên hiển thị (`title`), số hiệu (`number`), chuyên đề (`category`: `hinh-su`, `doanh-nghiep`, `thue-tai-chinh`, `nghiep-vu`).
 
+## PDF bản quét (không có lớp chữ)
+
+Tệp gốc vẫn giữ nguyên. Để tra cứu được từng Điều, chạy nhận dạng chữ (OCR) một lần trên máy có cài Tesseract (gói tiếng Việt) và Poppler:
+
+```
+python tools/ocr_ban_quet.py "tai-lieu-phap-ly/Ten-van-ban.pdf"
+```
+
+Lệnh tạo tệp `tai-lieu-phap-ly/ocr/Ten-van-ban.json`. Thêm dòng `"ocr": "ocr/Ten-van-ban.json"` cho văn bản đó trong `danh-muc.json` rồi đẩy lên GitHub. Website đọc tệp này thay cho việc tải cả PDF nặng, và gắn nhãn **"Bản quét – chữ OCR"** ở mọi kết quả để người xem đối chiếu trang gốc trước khi trích dẫn.
+
+## Văn bản hiện có
+
+| Văn bản | Số hiệu | Loại tệp |
+|---|---|---|
+| Bộ luật Hình sự | 36/2026/QH16 | Có lớp chữ |
+| Bộ luật Tố tụng hình sự | 50/2026/QH16 | Bản quét + OCR |
+| Luật Tổ chức cơ quan điều tra hình sự | 35/2026/QH16 | Bản quét + OCR |
+| Luật Xử lý vi phạm hành chính | 40/2026/QH16 | Có lớp chữ |
+| Nghị quyết thi hành Bộ luật Hình sự | 54/2026/QH16 | Bản quét + OCR |
+| Nghị quyết thi hành Bộ luật Tố tụng hình sự | 60/2026/QH16 | Bản quét + OCR |
+| Nghị quyết thí điểm thu hồi tài sản không qua kết tội | 61/2026/QH16 | Bản quét + OCR |
+| Nghị quyết Chương trình MTQG phòng, chống ma túy và tội phạm 2026–2035 | 53/2026/QH16 | Bản quét + OCR |
+
 ## Lưu ý về chất lượng trích xuất
 
-- Cần PDF có **lớp chữ** (tải từ Công báo, vbpl.vn, thuvienphapluat…). PDF **ảnh chụp/scan** vẫn đọc được trong sách 3D, nhưng không trích xuất được chữ. Website sẽ gắn nhãn "PDF ảnh scan" để cán bộ biết cần thay bằng bản có lớp chữ.
+- Cần PDF có **lớp chữ** (tải từ Công báo, vbpl.vn, thuvienphapluat…). PDF **ảnh chụp/scan** vẫn đọc được trong sách 3D, nhưng không trích xuất được chữ. Nếu chưa chạy OCR, website gắn nhãn "PDF ảnh scan"; xem mục PDF bản quét ở trên.
 - Kết quả trích xuất được lưu đệm trong trình duyệt. Khi file thay đổi (khác kích thước hoặc mã băm), website tự trích xuất lại.
