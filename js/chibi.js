@@ -5,7 +5,7 @@
 
 const ChibiMascot = {
   tips: [
-    "Kính chào đồng chí! Đoàn cơ sở Phòng Cảnh sát kinh tế – Công an tỉnh Gia Lai trân trọng giới thiệu Không gian pháp luật số 3D.",
+    "Kính chào đồng chí! Phòng Cảnh sát kinh tế – Công an tỉnh Gia Lai trân trọng giới thiệu Không gian pháp luật số 3D.",
     "Đồng chí hãy bấm vào các cuốn sách trên kệ để trải nghiệm trình đọc lật sách 3D chân thực như sách thật nhé!",
     "Bấm vào mục 'Nghị quyết số 57-NQ/TW' trên thanh điều hướng để mở đọc trực tiếp toàn văn định hướng chuyển đổi số của Đảng!",
     "Cần tìm nhanh khung hình phạt về buôn lậu, trốn thuế, rửa tiền hay vi phạm hành chính? Hãy gõ từ khóa vào thanh Tìm kiếm phía trên!",
