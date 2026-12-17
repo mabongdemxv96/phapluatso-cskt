@@ -1,96 +1,260 @@
 {
-  "_ghi_chu": "Danh mục văn bản pháp luật gốc. Tệp này được GitHub Action tự cập nhật mỗi khi có PDF mới trong thư mục tai-lieu-phap-ly/. Có thể sửa tay các trường title, number, category (hinh-su | doanh-nghiep | thue-tai-chinh | nghiep-vu) – các trường này được giữ lại khi cập nhật. Trường tùy chọn: ocr (chữ nhận dạng của PDF bản quét, tools/ocr_ban_quet.py), textLayer (chữ trích sẵn của PDF có lớp chữ, tools/tao-tep-trich-xuat.js), readerFile (bản nhẹ để đọc lật trang, nút tải về vẫn trả tệp gốc).",
-  "files": [
-    {
-      "title": "Bộ luật Hình sự (số 36/2026/QH16)",
-      "shortTitle": "Bộ luật Hình sự 2026",
-      "number": "36/2026/QH16",
-      "category": "hinh-su",
-      "year": "2026",
-      "file": "Bo-luat-Hinh-su-36-2026-QH16.pdf",
-      "size": 3604209,
-      "sha": "24845387c31679d1",
-      "textLayer": "chu/Bo-luat-Hinh-su-36-2026-QH16.json"
-    },
-    {
-      "title": "Bộ luật Tố tụng hình sự (số 50/2026/QH16)",
-      "shortTitle": "Bộ luật Tố tụng hình sự 2026",
-      "number": "50/2026/QH16",
-      "category": "hinh-su",
-      "year": "2026",
-      "ocr": "ocr/Bo-luat-To-tung-hinh-su-50-2026-QH16.json",
-      "file": "Bo-luat-To-tung-hinh-su-50-2026-QH16.pdf",
-      "size": 21718015,
-      "sha": "1d0d297ee2093484"
-    },
-    {
-      "title": "Luật Tổ chức cơ quan điều tra hình sự (số 35/2026/QH16)",
-      "shortTitle": "Luật Tổ chức cơ quan điều tra hình sự 2026",
-      "number": "35/2026/QH16",
-      "category": "hinh-su",
-      "year": "2026",
-      "ocr": "ocr/Luat-To-chuc-co-quan-dieu-tra-hinh-su-35-2026-QH16.json",
-      "file": "Luat-To-chuc-co-quan-dieu-tra-hinh-su-35-2026-QH16.pdf",
-      "size": 7820665,
-      "sha": "9c3a8e34c8d43b4d"
-    },
-    {
-      "title": "Luật Xử lý vi phạm hành chính (số 40/2026/QH16)",
-      "shortTitle": "Luật Xử lý vi phạm hành chính 2026",
-      "number": "40/2026/QH16",
-      "category": "hinh-su",
-      "year": "2026",
-      "file": "Luat-Xu-ly-vi-pham-hanh-chinh-40-2026-QH16.pdf",
-      "size": 1922991,
-      "sha": "7b17568cb2891cf2",
-      "textLayer": "chu/Luat-Xu-ly-vi-pham-hanh-chinh-40-2026-QH16.json"
-    },
-    {
-      "title": "Nghị quyết phê duyệt chủ trương đầu tư Chương trình mục tiêu quốc gia phòng, chống ma túy và tội phạm giai đoạn 2026 – 2035 (số 53/2026/QH16)",
-      "shortTitle": "NQ 53/2026/QH16 – Chương trình MTQG phòng, chống ma túy và tội phạm",
-      "number": "53/2026/QH16",
-      "category": "nghiep-vu",
-      "year": "2026",
-      "ocr": "ocr/Nghi-quyet-53-2026-QH16-phong-chong-ma-tuy-va-toi-pham.json",
-      "file": "Nghi-quyet-53-2026-QH16-phong-chong-ma-tuy-va-toi-pham.pdf",
-      "size": 10694922,
-      "sha": "3084507f9010bbf6",
-      "readerFile": "ban-doc/Nghi-quyet-53-2026-QH16-phong-chong-ma-tuy-va-toi-pham.pdf"
-    },
-    {
-      "title": "Nghị quyết về việc thi hành Bộ luật Hình sự số 36/2026/QH16 (số 54/2026/QH16)",
-      "shortTitle": "NQ 54/2026/QH16 – Thi hành Bộ luật Hình sự",
-      "number": "54/2026/QH16",
-      "category": "nghiep-vu",
-      "year": "2026",
-      "ocr": "ocr/Nghi-quyet-54-2026-QH16-thi-hanh-Bo-luat-Hinh-su.json",
-      "file": "Nghi-quyet-54-2026-QH16-thi-hanh-Bo-luat-Hinh-su.pdf",
-      "size": 847417,
-      "sha": "2d109b1c7404b835"
-    },
-    {
-      "title": "Nghị quyết về việc thi hành Bộ luật Tố tụng hình sự số 50/2026/QH16 (số 60/2026/QH16)",
-      "shortTitle": "NQ 60/2026/QH16 – Thi hành Bộ luật Tố tụng hình sự",
-      "number": "60/2026/QH16",
-      "category": "nghiep-vu",
-      "year": "2026",
-      "ocr": "ocr/Nghi-quyet-60-2026-QH16-thi-hanh-Bo-luat-To-tung-hinh-su.json",
-      "file": "Nghi-quyet-60-2026-QH16-thi-hanh-Bo-luat-To-tung-hinh-su.pdf",
-      "size": 4463158,
-      "sha": "6fda15759195bc27",
-      "readerFile": "ban-doc/Nghi-quyet-60-2026-QH16-thi-hanh-Bo-luat-To-tung-hinh-su.pdf"
-    },
-    {
-      "title": "Nghị quyết thực hiện thí điểm cơ chế thu hồi và xử lý tài sản liên quan đến tội phạm không qua kết tội (số 61/2026/QH16)",
-      "shortTitle": "NQ 61/2026/QH16 – Thí điểm thu hồi tài sản không qua kết tội",
-      "number": "61/2026/QH16",
-      "category": "nghiep-vu",
-      "year": "2026",
-      "ocr": "ocr/Nghi-quyet-61-2026-QH16-thi-diem-thu-hoi-tai-san.json",
-      "file": "Nghi-quyet-61-2026-QH16-thi-diem-thu-hoi-tai-san.pdf",
-      "size": 8513881,
-      "sha": "bfc78125570008ee",
-      "readerFile": "ban-doc/Nghi-quyet-61-2026-QH16-thi-diem-thu-hoi-tai-san.pdf"
-    }
-  ]
+ "phienBan": 2,
+ "_ghi_chu": "Tạo bởi tools/xu-ly-hang-loat.py. Sửa tên/số hiệu/chuyên đề trong bao-cao-kiem-tra.xlsx rồi chạy --ap-dung.",
+ "vanBan": [
+  {
+   "id": "tl-bo-luat-hinh-su-36-2026-qh16",
+   "title": "Bộ luật Hình sự (số 36/2026/QH16)",
+   "shortTitle": "Bộ luật Hình sự 2026",
+   "docType": "Bộ luật",
+   "number": "36/2026/QH16",
+   "year": "2026",
+   "date": "",
+   "category": "hinh-su",
+   "source": "pdf-hon-hop",
+   "ocr": true,
+   "reader": "sach/bo-luat-hinh-su-36-2026-qh16.pdf",
+   "download": "sach/bo-luat-hinh-su-36-2026-qh16.pdf",
+   "downloadUrl": "",
+   "pages": 270,
+   "articles": 418,
+   "units": "dieu/bo-luat-hinh-su-36-2026-qh16.json",
+   "readerSize": 3604209,
+   "sha": "24845387c31679d1",
+   "daSua": [
+    "category",
+    "number",
+    "shortTitle",
+    "title",
+    "year"
+   ],
+   "sourceFile": "Bo-luat-Hinh-su-36-2026-QH16.pdf"
+  },
+  {
+   "id": "tl-bo-luat-to-tung-hinh-su-50-2026-qh16",
+   "title": "Bộ luật Tố tụng hình sự (số 50/2026/QH16)",
+   "shortTitle": "Bộ luật Tố tụng hình sự 2026",
+   "docType": "Bộ luật",
+   "number": "50/2026/QH16",
+   "year": "2026",
+   "date": "",
+   "category": "hinh-su",
+   "source": "pdf-quet",
+   "ocr": true,
+   "reader": "sach/bo-luat-to-tung-hinh-su-50-2026-qh16.pdf",
+   "download": "sach/bo-luat-to-tung-hinh-su-50-2026-qh16.pdf",
+   "downloadUrl": "",
+   "pages": 253,
+   "articles": 527,
+   "units": "dieu/bo-luat-to-tung-hinh-su-50-2026-qh16.json",
+   "readerSize": 21718015,
+   "sha": "1d0d297ee2093484",
+   "daSua": [
+    "category",
+    "number",
+    "shortTitle",
+    "title",
+    "year"
+   ],
+   "sourceFile": "Bo-luat-To-tung-hinh-su-50-2026-QH16.pdf"
+  },
+  {
+   "id": "tl-luat-to-chuc-co-quan-dieu-tra-hinh-su-35-2026-qh16",
+   "title": "Luật Tổ chức cơ quan điều tra hình sự (số 35/2026/QH16)",
+   "shortTitle": "Luật Tổ chức cơ quan điều tra hình sự 2026",
+   "docType": "Luật",
+   "number": "35/2026/QH16",
+   "year": "2026",
+   "date": "",
+   "category": "hinh-su",
+   "source": "pdf-quet",
+   "ocr": true,
+   "reader": "sach/luat-to-chuc-co-quan-dieu-tra-hinh-su-35-2026-qh16.pdf",
+   "download": "sach/luat-to-chuc-co-quan-dieu-tra-hinh-su-35-2026-qh16.pdf",
+   "downloadUrl": "",
+   "pages": 35,
+   "articles": 54,
+   "units": "dieu/luat-to-chuc-co-quan-dieu-tra-hinh-su-35-2026-qh16.json",
+   "readerSize": 7820665,
+   "sha": "9c3a8e34c8d43b4d",
+   "daSua": [
+    "category",
+    "number",
+    "shortTitle",
+    "title",
+    "year"
+   ],
+   "sourceFile": "Luat-To-chuc-co-quan-dieu-tra-hinh-su-35-2026-QH16.pdf"
+  },
+  {
+   "id": "tl-luat-xu-ly-vi-pham-hanh-chinh-40-2026-qh16",
+   "title": "Luật Xử lý vi phạm hành chính (số 40/2026/QH16)",
+   "shortTitle": "Luật Xử lý vi phạm hành chính 2026",
+   "docType": "Luật",
+   "number": "40/2026/QH16",
+   "year": "2026",
+   "date": "",
+   "category": "hinh-su",
+   "source": "pdf-hon-hop",
+   "ocr": true,
+   "reader": "sach/luat-xu-ly-vi-pham-hanh-chinh-40-2026-qh16.pdf",
+   "download": "sach/luat-xu-ly-vi-pham-hanh-chinh-40-2026-qh16.pdf",
+   "downloadUrl": "",
+   "pages": 96,
+   "articles": 131,
+   "units": "dieu/luat-xu-ly-vi-pham-hanh-chinh-40-2026-qh16.json",
+   "readerSize": 1922991,
+   "sha": "7b17568cb2891cf2",
+   "daSua": [
+    "category",
+    "number",
+    "shortTitle",
+    "title",
+    "year"
+   ],
+   "sourceFile": "Luat-Xu-ly-vi-pham-hanh-chinh-40-2026-QH16.pdf"
+  },
+  {
+   "id": "tl-nghi-quyet-53-2026-qh16-phong-chong-ma-tuy-va-toi-pham",
+   "title": "Nghị quyết phê duyệt chủ trương đầu tư Chương trình mục tiêu quốc gia phòng, chống ma túy và tội phạm giai đoạn 2026 – 2035 (số 53/2026/QH16)",
+   "shortTitle": "NQ 53/2026/QH16 – Chương trình MTQG phòng, chống ma túy và tội phạm",
+   "docType": "Nghị quyết",
+   "number": "53/2026/QH16",
+   "year": "2026",
+   "date": "24/08/2026",
+   "category": "nghiep-vu",
+   "source": "pdf-quet",
+   "ocr": true,
+   "reader": "sach/nghi-quyet-53-2026-qh16-phong-chong-ma-tuy-va-toi-pham.pdf",
+   "download": "sach/nghi-quyet-53-2026-qh16-phong-chong-ma-tuy-va-toi-pham.pdf",
+   "downloadUrl": "",
+   "pages": 11,
+   "articles": 4,
+   "units": "dieu/nghi-quyet-53-2026-qh16-phong-chong-ma-tuy-va-toi-pham.json",
+   "readerSize": 10694922,
+   "sha": "3084507f9010bbf6",
+   "daSua": [
+    "category",
+    "number",
+    "shortTitle",
+    "title",
+    "year"
+   ],
+   "sourceFile": "Nghi-quyet-53-2026-QH16-phong-chong-ma-tuy-va-toi-pham.pdf"
+  },
+  {
+   "id": "tl-nghi-quyet-54-2026-qh16-thi-hanh-bo-luat-hinh-su",
+   "title": "Nghị quyết về việc thi hành Bộ luật Hình sự số 36/2026/QH16 (số 54/2026/QH16)",
+   "shortTitle": "NQ 54/2026/QH16 – Thi hành Bộ luật Hình sự",
+   "docType": "Nghị quyết",
+   "number": "54/2026/QH16",
+   "year": "2026",
+   "date": "01/03/2027",
+   "category": "nghiep-vu",
+   "source": "pdf-quet",
+   "ocr": true,
+   "reader": "sach/nghi-quyet-54-2026-qh16-thi-hanh-bo-luat-hinh-su.pdf",
+   "download": "sach/nghi-quyet-54-2026-qh16-thi-hanh-bo-luat-hinh-su.pdf",
+   "downloadUrl": "",
+   "pages": 6,
+   "articles": 4,
+   "units": "dieu/nghi-quyet-54-2026-qh16-thi-hanh-bo-luat-hinh-su.json",
+   "readerSize": 847417,
+   "sha": "2d109b1c7404b835",
+   "daSua": [
+    "category",
+    "number",
+    "shortTitle",
+    "title",
+    "year"
+   ],
+   "sourceFile": "Nghi-quyet-54-2026-QH16-thi-hanh-Bo-luat-Hinh-su.pdf"
+  },
+  {
+   "id": "tl-nghi-quyet-60-2026-qh16-thi-hanh-bo-luat-to-tung-hinh-su",
+   "title": "Nghị quyết về việc thi hành Bộ luật Tố tụng hình sự số 50/2026/QH16 (số 60/2026/QH16)",
+   "shortTitle": "NQ 60/2026/QH16 – Thi hành Bộ luật Tố tụng hình sự",
+   "docType": "Nghị quyết",
+   "number": "60/2026/QH16",
+   "year": "2026",
+   "date": "01/03/2027",
+   "category": "nghiep-vu",
+   "source": "pdf-quet",
+   "ocr": true,
+   "reader": "sach/nghi-quyet-60-2026-qh16-thi-hanh-bo-luat-to-tung-hinh-su.pdf",
+   "download": "sach/nghi-quyet-60-2026-qh16-thi-hanh-bo-luat-to-tung-hinh-su.pdf",
+   "downloadUrl": "",
+   "pages": 5,
+   "articles": 4,
+   "units": "dieu/nghi-quyet-60-2026-qh16-thi-hanh-bo-luat-to-tung-hinh-su.json",
+   "readerSize": 4463158,
+   "sha": "6fda15759195bc27",
+   "daSua": [
+    "category",
+    "number",
+    "shortTitle",
+    "title",
+    "year"
+   ],
+   "sourceFile": "Nghi-quyet-60-2026-QH16-thi-hanh-Bo-luat-To-tung-hinh-su.pdf"
+  },
+  {
+   "id": "tl-nghi-quyet-61-2026-qh16-thi-diem-thu-hoi-tai-san",
+   "title": "Nghị quyết thực hiện thí điểm cơ chế thu hồi và xử lý tài sản liên quan đến tội phạm không qua kết tội (số 61/2026/QH16)",
+   "shortTitle": "NQ 61/2026/QH16 – Thí điểm thu hồi tài sản không qua kết tội",
+   "docType": "",
+   "number": "61/2026/QH16",
+   "year": "2026",
+   "date": "",
+   "category": "nghiep-vu",
+   "source": "pdf-quet",
+   "ocr": true,
+   "reader": "sach/nghi-quyet-61-2026-qh16-thi-diem-thu-hoi-tai-san.pdf",
+   "download": "sach/nghi-quyet-61-2026-qh16-thi-diem-thu-hoi-tai-san.pdf",
+   "downloadUrl": "",
+   "pages": 11,
+   "articles": 23,
+   "units": "dieu/nghi-quyet-61-2026-qh16-thi-diem-thu-hoi-tai-san.json",
+   "readerSize": 8513881,
+   "sha": "bfc78125570008ee",
+   "daSua": [
+    "category",
+    "number",
+    "shortTitle",
+    "title",
+    "year"
+   ],
+   "sourceFile": "Nghi-quyet-61-2026-QH16-thi-diem-thu-hoi-tai-san.pdf"
+  }
+ ],
+ "chuyenDe": [
+  {
+   "id": "lam-nghiep",
+   "ten": "Lâm nghiệp"
+  },
+  {
+   "id": "dat-dai",
+   "ten": "Đất đai"
+  },
+  {
+   "id": "tai-nguyen-moi-truong",
+   "ten": "Tài nguyên – Môi trường"
+  },
+  {
+   "id": "thue-tai-chinh",
+   "ten": "Thuế – Tài chính"
+  },
+  {
+   "id": "doanh-nghiep",
+   "ten": "Doanh nghiệp – Đầu tư"
+  },
+  {
+   "id": "hinh-su",
+   "ten": "Hình sự & VPHC"
+  },
+  {
+   "id": "nghiep-vu",
+   "ten": "Nghiệp vụ & Nghị quyết"
+  }
+ ]
 }

@@ -1,49 +1,44 @@
-# Thư mục tài liệu pháp lý của đơn vị
+# Thư mục tài liệu pháp lý của website
 
-Đặt các tệp **PDF văn bản pháp luật gốc** vào thư mục này (giữ nguyên tên, không chỉnh sửa tệp).
+Thư mục này do công cụ `tools/xu-ly-hang-loat.py` tạo và quản lý. **Không chép file trực tiếp vào đây.**
 
-Quy trình tự động áp dụng cho mỗi tệp:
-
-1. **Lưu giữ nguyên trạng 100%**: tệp gốc nằm nguyên tại đây, website chỉ đọc, không ghi đè hay chuyển đổi. Người xem có thể tải đúng bản gốc về.
-2. **Sách 3D lật trang**: website tự tạo một cuốn sách trên kệ 3D, hiển thị trực tiếp từng trang của chính file PDF gốc.
-3. **Trích xuất toàn văn từng Điều**: website đọc lớp chữ của PDF, tách theo từng "Điều …" và nạp vào Thanh tìm kiếm kính lúp và bộ nhớ Trợ lý AI. Kết quả trích dẫn luôn là nguyên văn lấy từ file gốc, kèm số trang để đối chiếu.
-
-## Cách thêm văn bản mới
-
-- Chép file PDF vào thư mục này rồi commit và push lên GitHub (dùng GitHub Desktop hoặc nút *Add file → Upload files* trên trang GitHub).
-- GitHub Action `Cập nhật danh mục văn bản` sẽ tự ghi tên file vào `danh-muc.json`, sau đó website tự nhận văn bản mới.
-- Có thể sửa tay `danh-muc.json` để đặt tên hiển thị (`title`), số hiệu (`number`), chuyên đề (`category`: `hinh-su`, `doanh-nghiep`, `thue-tai-chinh`, `nghiep-vu`).
-
-## PDF bản quét (không có lớp chữ)
-
-Tệp gốc vẫn giữ nguyên. Để tra cứu được từng Điều, chạy nhận dạng chữ (OCR) một lần trên máy có cài Tesseract (gói tiếng Việt) và Poppler:
-
-```
-python tools/ocr_ban_quet.py "tai-lieu-phap-ly/Ten-van-ban.pdf"
-```
-
-Lệnh tạo tệp `tai-lieu-phap-ly/ocr/Ten-van-ban.json`. Thêm dòng `"ocr": "ocr/Ten-van-ban.json"` cho văn bản đó trong `danh-muc.json` rồi đẩy lên GitHub. Website đọc tệp này thay cho việc tải cả PDF nặng, và gắn nhãn **"Bản quét – chữ OCR"** ở mọi kết quả để người xem đối chiếu trang gốc trước khi trích dẫn.
-
-## Giúp trang mở nhanh
-
-- **PDF có lớp chữ:** chạy `node tools/tao-tep-trich-xuat.js "tai-lieu-phap-ly/Ten-van-ban.pdf"` (cần Node.js và `npm install pdfjs-dist@3.11.174 --no-save`), rồi thêm `"textLayer": "chu/Ten-van-ban.json"` trong `danh-muc.json`. Website đọc tệp chữ nhỏ này thay vì tải cả PDF để tách Điều.
-- **PDF bản quét độ phân giải cao (trên 300 KB mỗi trang):** đặt một bản nhẹ hơn (khoảng 150 dpi) vào `ban-doc/` cùng tên, rồi thêm `"readerFile": "ban-doc/Ten-van-ban.pdf"`. Sách lật trang dùng bản nhẹ; nút tải về vẫn trả tệp gốc.
-- Văn bản chưa có các tệp này vẫn chạy bình thường, chỉ chậm hơn ở lần mở đầu tiên.
-
-## Văn bản hiện có
-
-| Văn bản | Số hiệu | Loại tệp |
+| Thư mục / tệp | Nội dung | Khi nào website tải |
 |---|---|---|
-| Bộ luật Hình sự | 36/2026/QH16 | Có lớp chữ |
-| Bộ luật Tố tụng hình sự | 50/2026/QH16 | Bản quét + OCR |
-| Luật Tổ chức cơ quan điều tra hình sự | 35/2026/QH16 | Bản quét + OCR |
-| Luật Xử lý vi phạm hành chính | 40/2026/QH16 | Có lớp chữ |
-| Nghị quyết thi hành Bộ luật Hình sự | 54/2026/QH16 | Bản quét + OCR |
-| Nghị quyết thi hành Bộ luật Tố tụng hình sự | 60/2026/QH16 | Bản quét + OCR |
-| Nghị quyết thí điểm thu hồi tài sản không qua kết tội | 61/2026/QH16 | Bản quét + OCR |
-| Nghị quyết Chương trình MTQG phòng, chống ma túy và tội phạm 2026–2035 | 53/2026/QH16 | Bản quét + OCR |
+| `danh-muc.json` | Tên, số hiệu, chuyên đề, số trang, số Điều của mọi văn bản | Khi mở trang (nhẹ, khoảng 0,3 KB mỗi văn bản) |
+| `chi-muc.json` | Tiêu đề từng Điều của mọi văn bản, phục vụ tìm kiếm nhanh | Khi bấm vào ô tìm kiếm hoặc Trợ lý AI |
+| `sach/` | Bản đọc PDF nhẹ cho sách lật trang | Khi bấm mở cuốn sách đó |
+| `dieu/` | Toàn văn từng Điều của một văn bản | Khi mở kết quả tìm kiếm hoặc sách đó |
+| `goc/` | Bản gốc PDF (chỉ khi không quá 10 MB) cho nút tải về | Khi bấm tải về |
 
-## Lưu ý về chất lượng trích xuất
+## Thêm văn bản mới (Windows)
 
-- Cần PDF có **lớp chữ** (tải từ Công báo, vbpl.vn, thuvienphapluat…). PDF **ảnh chụp/scan** vẫn đọc được trong sách 3D, nhưng không trích xuất được chữ. Nếu chưa chạy OCR, website gắn nhãn "PDF ảnh scan"; xem mục PDF bản quét ở trên.
-- Kết quả trích xuất được lưu đệm trong trình duyệt. Khi file thay đổi (khác kích thước hoặc mã băm), website tự trích xuất lại.
+**Lần đầu:** chạy `cai-dat-cong-cu.bat` ở thư mục website. Cần có:
+- Python: https://www.python.org/downloads/ (khi cài, tick ô *Add python.exe to PATH*).
+- Microsoft Word, để chuyển file Word. Nếu không có Word thì cài LibreOffice.
+- Tesseract OCR (chọn thêm gói *Vietnamese*), chỉ cần khi có PDF bản quét: https://github.com/UB-Mannheim/tesseract/wiki
+
+**Mỗi đợt văn bản:**
+1. Gom file vào một thư mục. Nhận các loại: `.docx`, `.doc`, `.pdf`. Có thể chia thư mục con theo chuyên đề, ví dụ `Lâm nghiệp`, `Đất đai`, `Tài nguyên môi trường`, `Hình sự`, `Thuế tài chính`, `Doanh nghiệp`, `Nghiệp vụ`. Văn bản trong thư mục con sẽ được gán đúng chuyên đề đó.
+2. Kéo thả thư mục đó vào file `xu-ly-van-ban.bat`.
+3. Công cụ tự xử lý. Khi xong, Excel mở file **`bao-cao-kiem-tra.xlsx`**:
+   - **ĐỎ**: phải xem. Văn bản có thể thiếu Điều, tách sai, chữ lỗi phông hoặc trùng số hiệu.
+   - **VÀNG**: nên xem. Gồm bản quét (chữ do máy nhận dạng), thiếu số hiệu, chuyên đề do máy đoán.
+   - **XANH**: đạt.
+4. Sửa các cột có tiêu đề xanh dương nếu cần: tên, tên ngắn trên bìa, số hiệu, năm, chuyên đề, link tải bản gốc. Muốn gỡ văn bản thì đánh `x` ở cột *Xóa khỏi web*. Lưu file, đóng Excel, rồi chạy `ap-dung-bao-cao.bat`.
+5. Đưa lên GitHub bằng GitHub Desktop: *Commit* rồi *Push*.
+
+Chạy lại cùng thư mục thì file đã xử lý và không đổi sẽ được bỏ qua, nên có thể làm theo từng đợt 20–30 văn bản. Phần đã sửa trong Excel được giữ nguyên khi chạy lại. Văn bản đã gỡ khỏi web sẽ không bị đưa lên lại.
+
+## Công cụ tự làm gì với từng loại file
+
+- **Word (.docx, .doc):** xóa dòng quảng cáo của trang tải văn bản (Thư viện pháp luật, LuatVietnam…), chấp nhận các chỉnh sửa đang theo dõi (track changes), chuyển sang PDF làm bản đọc, rồi lấy chữ chính xác 100%.
+- **PDF có lớp chữ:** lấy chữ trực tiếp. Trang nào là ảnh quét thì nhận dạng riêng trang đó. Nếu lớp chữ bị lỗi phông thì nhận dạng lại cả văn bản.
+- **PDF bản quét:** nhận dạng chữ (OCR) song song trên các nhân CPU. Bản quét độ phân giải thấp được phóng to mượt trước khi nhận dạng. Tiêu đề Điều bị đọc sai số (ví dụ `Điều ã0.`) được tự sửa khi khớp thứ tự với Điều liền trước và liền sau. Ảnh trong bản đọc được hạ về 150 dpi cho nhẹ.
+- **Kiểm tra:** đếm số Điều, tìm Điều bị thiếu hoặc trùng, đo tỉ lệ chữ tiếng Việt hợp lệ (phát hiện phông cũ TCVN3/VNI), độ tin cậy OCR, số hiệu trùng giữa các văn bản, dung lượng bản đọc.
+
+## Lưu ý
+
+- **File Word dùng phông cũ (.VnTime, VNI-Times)** sẽ bị đánh dấu ĐỎ. Cách sửa: mở bằng Word, dùng Unikey (Công cụ, chuyển mã TCVN3 sang Unicode), lưu lại, rồi chạy xử lý lại.
+- **Bản gốc PDF trên 10 MB** không đưa lên web, vì GitHub Pages giới hạn khoảng 1 GB. Nút tải về sẽ dùng bản đọc. Muốn cho tải bản gốc thì đưa file lên Google Drive, rồi dán link vào cột *Link tải bản gốc*.
+- `bao-cao-kiem-tra.xlsx` và thư mục `.bo-nho-tam/` chỉ nằm trên máy anh, không đưa lên web.
+- Các lệnh khác: `python tools/xu-ly-hang-loat.py --help`.

@@ -1,0 +1,5 @@
+
+# Công cụ xử lý hàng loạt (không đưa lên web)
+bao-cao-kiem-tra*.xlsx
+.bo-nho-tam/
+__pycache__/
